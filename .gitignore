@@ -1,0 +1,7 @@
+*.log
+*.sql
+.env
+.DS_Store
+Thumbs.db
+acceso-local.txt
+wp-config.php
