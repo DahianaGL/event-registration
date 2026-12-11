@@ -3,6 +3,7 @@
  * Plugin Name: Simple Event Registration (demo)
  * Description: Event page with registration, live seat limit, add-to-calendar, attendee list and CSV export. Use the [event_registration] shortcode.
  * Version: 1.4.0
+ * Update URI: false
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
