@@ -91,8 +91,9 @@ function ser_delete_expired() {
 		wp_delete_post( $id, true );
 	}
 
-	// Public demos: define SER_DEMO_PURGE_DAYS to also drop confirmed sign-ups after that many days.
-	if ( ! defined( 'SER_DEMO_PURGE_DAYS' ) ) {
+	// Public demos can also drop confirmed sign-ups after some days.
+	$days = (int) get_option( 'ser_purge_days', 0 );
+	if ( $days < 1 ) {
 		return;
 	}
 	$old = get_posts( array(
@@ -100,7 +101,7 @@ function ser_delete_expired() {
 		'post_status' => 'private',
 		'fields'      => 'ids',
 		'numberposts' => 100,
-		'date_query'  => array( array( 'before' => (int) SER_DEMO_PURGE_DAYS . ' days ago' ) ),
+		'date_query'  => array( array( 'before' => $days . ' days ago' ) ),
 	) );
 	foreach ( $old as $id ) {
 		wp_delete_post( $id, true );

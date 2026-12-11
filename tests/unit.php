@@ -14,6 +14,7 @@ define( 'DAY_IN_SECONDS', 86400 );
 function add_action() {}
 function add_filter() {}
 function add_shortcode() {}
+function get_option( $key, $default = false ) { return $default; }
 function register_deactivation_hook() {}
 function sanitize_text_field( $value ) { return trim( strip_tags( (string) $value ) ); }
 function sanitize_email( $value ) { return trim( (string) $value ); }

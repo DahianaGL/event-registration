@@ -31,7 +31,7 @@ Limits: no CAPTCHA, so a distributed attack could use up the hourly email quota;
 ## Install
 
 1. Copy this folder to `wp-content/plugins/event-registration/` and activate it.
-2. Configure SMTP so the emails are delivered: use any SMTP plugin, or define `SER_SMTP_USER` and `SER_SMTP_PASS` (and `SER_SMTP_HOST` if not Gmail) in `wp-config.php`.
+2. So the emails are delivered, set the sender and app password under **Registrations → Email** (or define `SER_SMTP_USER`, `SER_SMTP_PASS` and `SER_SMTP_HOST` in `wp-config.php`), or use any SMTP plugin.
 3. Add the shortcode to a page:
 
 ```
