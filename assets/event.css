@@ -100,7 +100,39 @@ html{scroll-behavior:smooth}body{margin:0}
 .nl-js .nl-reveal.is-in{opacity:1;transform:none}
 .nl-js .nl-tile.is-in:hover{transform:translateY(-6px)}
 
-@keyframes nl-rise{from{opacity:0;transform:translateY(28px)}}
+/* Gradients */
+.nl{--grad:linear-gradient(115deg,#4b3fd6,#8a45d1 55%,#cf3f7f)}
+.nl .nl-notice{margin:0;padding:.55rem var(--pad);background:var(--grad);color:#fff;font-size:.82rem;font-weight:600;text-align:center}
+.nl-hero h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.nl .nl-button,.nl .nl-pill:not(.nl-pill-light){background:var(--grad) 0 0/200% 100%;transition:background-position .5s,transform .25s,box-shadow .25s}
+.nl .nl-button:hover,.nl .nl-button:focus-visible,.nl .nl-pill:not(.nl-pill-light):hover{background:var(--grad) 100% 0/200% 100%}
+.nl .nl-pill-light:hover{background:var(--grad)}
+.nl-card{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,#b7aaff,#fff 45%,#ffc0a8) border-box}
+.nl-bar span{background:var(--grad)}
+.nl-tile{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(150deg,#d9d2ff,#f1eef6 50%,#ffd9c9) border-box}
+.nl-tile span{background:var(--grad);color:#fff}
+.nl-dark{background:radial-gradient(45rem 28rem at 0 0,rgba(110,80,230,.38),transparent 70%),radial-gradient(40rem 26rem at 100% 100%,rgba(207,63,127,.26),transparent 70%),var(--ink)}
+.nl-cta{background:radial-gradient(32rem 20rem at 30% 120%,#6a5cff,transparent 72%),radial-gradient(32rem 20rem at 72% 120%,#cf3f7f,transparent 72%),var(--ink)}
+
+/* Motion */
+.nl-photo{animation:nl-reveal-circle 1.2s cubic-bezier(.65,0,.25,1) both}
+.nl-success{animation:nl-reveal-circle .8s cubic-bezier(.65,0,.25,1) both}
+.nl-links{position:relative}
+.nl-links a{position:relative;z-index:1;padding:.35rem .8rem}
+.nl-links a.is-current{color:var(--accent);font-weight:600}
+.nl-glide{position:absolute;top:0;left:0;height:100%;border-radius:99px;background:#ebe8ff;opacity:0;transition:transform .35s cubic-bezier(.4,0,.2,1),width .35s,opacity .25s}
+.nl-links{gap:.4rem}
+.nl-bar{position:relative;overflow:visible}
+.nl-bar span{border-radius:99px}
+.nl-bar::after{content:attr(data-tip);position:absolute;left:50%;bottom:14px;transform:translate(-50%,4px);padding:.35rem .7rem;border-radius:8px;background:var(--ink);color:#fff;font-size:.75rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.nl-bar:hover::after{opacity:1;transform:translate(-50%,0)}
+.nl-agenda li{transition:transform .25s,box-shadow .25s}
+.nl-js .nl-agenda li.is-in:hover{transform:translateX(6px);box-shadow:0 18px 34px -26px rgba(40,25,90,.5)}
+.nl-js .nl-reveal{transition-delay:calc(var(--i,0) * 90ms)}
+.nl-js .nl-reveal.is-in:hover{transition-delay:0s}
+
+@keyframes nl-reveal-circle{from{clip-path:circle(18% at 50% 50%)}to{clip-path:circle(100% at 50% 50%)}}
+@keyframes nl-rise{from{opacity:.15;transform:translateY(28px)}}
 @keyframes nl-grow{from{transform:scaleX(0)}}
 @keyframes nl-pop{from{transform:scale(.4);opacity:0}}
 @keyframes nl-pulse{50%{box-shadow:0 0 0 6px rgba(31,164,99,.18)}}

@@ -15,6 +15,7 @@ const SER_TYPE = 'ser_registration';
 
 require_once __DIR__ . '/includes/registration.php';
 require_once __DIR__ . '/includes/seo.php';
+require_once __DIR__ . '/includes/mail.php';
 
 register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( 'ser_cleanup' );
@@ -89,6 +90,7 @@ function ser_event( $post_id ) {
 		'hero'       => '',
 		'photo'      => '',
 		'highlights' => '',
+		'notice'     => '',
 		'whatsapp'   => '',
 		'seo_title'   => '',
 		'description' => '',
@@ -241,6 +243,9 @@ function ser_confirmation_email( $name, array $event, $post_id ) {
 			<?php if ( $event['contact'] ) : ?>
 				Questions? Write to <a href="mailto:<?php echo esc_attr( $event['contact'] ); ?>" style="color:#4b3fd6;"><?php echo esc_html( $event['contact'] ); ?></a><br>
 			<?php endif; ?>
+			<?php if ( $event['notice'] ) : ?>
+				<strong><?php echo esc_html( $event['notice'] ); ?></strong><br>
+			<?php endif; ?>
 			You received this because this address was used to register for the event. If that wasn't you, ignore this message.
 		</td></tr>
 	</table>
@@ -274,6 +279,7 @@ function ser_send_verification( $to, array $event, $link ) {
 		. '<p style="margin:0 0 24px;">One more step: confirm this email address to take your seat.</p>'
 		. '<a href="' . esc_url( $link ) . '" style="display:inline-block;padding:14px 32px;background:#4b3fd6;border-radius:99px;color:#ffffff;font-weight:700;text-decoration:none;">Confirm my seat</a>'
 		. '<p style="margin:24px 0 0;font-size:12px;color:#8a8696;">The link expires in 24 hours. If you did not ask for this, ignore this message.</p>'
+		. ( $event['notice'] ? '<p style="margin:12px 0 0;font-size:12px;color:#8a8696;"><strong>' . esc_html( $event['notice'] ) . '</strong></p>' : '' )
 		. '</td></tr></table></td></tr></table>';
 	$plain = function ( $mailer ) use ( $title, $link ) {
 		$mailer->AltBody = "Confirm your seat for {$title}:\n{$link}\n\nThe link expires in 24 hours. If you did not ask for this, ignore this message.";
@@ -304,6 +310,9 @@ add_shortcode( 'event_registration', function () {
 	ob_start();
 	?>
 	<div class="nl">
+		<?php if ( $event['notice'] ) : ?>
+			<p class="nl-notice" role="note"><?php echo esc_html( $event['notice'] ); ?></p>
+		<?php endif; ?>
 		<nav class="nl-nav" aria-label="Page">
 			<a class="nl-logo" href="#top"><?php echo esc_html( $event['brand'] ); ?></a>
 			<div class="nl-links">
@@ -374,8 +383,8 @@ add_shortcode( 'event_registration', function () {
 					<?php else : ?>
 						<h2>Save your seat</h2>
 						<?php if ( null !== $left ) : ?>
-							<p class="nl-seats"><strong><?php echo (int) $left; ?></strong> of <?php echo (int) $capacity; ?> seats left</p>
-							<div class="nl-bar" aria-hidden="true"><span style="width:<?php echo (int) round( 100 * ( $capacity - $left ) / $capacity ); ?>%"></span></div>
+							<p class="nl-seats"><strong data-count="<?php echo (int) $left; ?>"><?php echo (int) $left; ?></strong> of <?php echo (int) $capacity; ?> seats left</p>
+							<div class="nl-bar" aria-hidden="true" data-tip="<?php echo (int) ( $capacity - $left ); ?> taken · <?php echo (int) $left; ?> open"><span style="width:<?php echo (int) round( 100 * ( $capacity - $left ) / $capacity ); ?>%"></span></div>
 						<?php endif; ?>
 						<form method="post" action="<?php echo esc_url( get_permalink() . '#event-registration' ); ?>">
 							<?php if ( isset( $errors['form'] ) ) : ?>
@@ -466,7 +475,7 @@ add_shortcode( 'event_registration', function () {
 					<?php endif; ?>
 					<a class="nl-link" href="<?php echo esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $event['map'] ) ); ?>" target="_blank" rel="noopener">Get directions →</a>
 				</div>
-				<iframe title="Map of the event location" src="<?php echo esc_url( 'https://www.google.com/maps?q=' . rawurlencode( $event['map'] ) . '&output=embed' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+				<iframe title="Map of the event location" src="<?php echo esc_url( 'https://www.google.com/maps?q=' . rawurlencode( $event['map'] ) . '&output=embed' ); ?>" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 			</section>
 		<?php endif; ?>
 
