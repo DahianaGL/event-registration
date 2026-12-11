@@ -65,6 +65,39 @@ function ser_mail_page() {
 			</table>
 			<?php submit_button(); ?>
 		</form>
+		<hr>
+		<?php
+		$result = get_transient( 'ser_test_result_' . get_current_user_id() );
+		if ( false !== $result ) {
+			delete_transient( 'ser_test_result_' . get_current_user_id() );
+			echo '<div class="notice ' . ( '' === $result ? 'notice-success' : 'notice-error' ) . '"><p>'
+				. esc_html( '' === $result ? 'Test email accepted by the mail server.' : 'Test email failed: ' . $result ) . '</p></div>';
+		}
+		?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="ser_test_mail">
+			<?php wp_nonce_field( 'ser_test_mail' ); ?>
+			<?php submit_button( 'Send test email to the sender address', 'secondary' ); ?>
+		</form>
 	</div>
 	<?php
 }
+
+add_action( 'admin_post_ser_test_mail', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Not allowed.', 403 );
+	}
+	check_admin_referer( 'ser_test_mail' );
+
+	$error = '';
+	add_action( 'wp_mail_failed', function ( $failure ) use ( &$error ) {
+		$error = $failure->get_error_message();
+	} );
+	list( $user ) = ser_smtp_credentials();
+	if ( ! wp_mail( $user, 'Test email from your event page', 'If you can read this, email delivery works.' ) && '' === $error ) {
+		$error = 'Unknown error.';
+	}
+	set_transient( 'ser_test_result_' . get_current_user_id(), $error, MINUTE_IN_SECONDS );
+	wp_safe_redirect( admin_url( 'edit.php?post_type=' . SER_TYPE . '&page=ser-mail' ) );
+	exit;
+} );
