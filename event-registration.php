@@ -90,6 +90,7 @@ function ser_event( $post_id ) {
 		'hero'       => '',
 		'photo'      => '',
 		'highlights' => '',
+		'canvas'     => '',
 		'notice'     => '',
 		'whatsapp'   => '',
 		'seo_title'   => '',
@@ -289,6 +290,12 @@ function ser_send_verification( $to, array $event, $link ) {
 	wp_mail( $to, 'Confirm your seat: ' . $title, $html, array( 'Content-Type: text/html; charset=UTF-8' ) );
 	remove_action( 'phpmailer_init', $plain );
 }
+
+// canvas="yes" lets the plugin draw the whole page, without the theme header and footer.
+add_filter( 'template_include', function ( $template ) {
+	$post_id = ser_event_page_id();
+	return $post_id && 'yes' === ser_event( $post_id )['canvas'] ? __DIR__ . '/includes/canvas.php' : $template;
+} );
 
 add_shortcode( 'event_registration', function () {
 	list( $data, $errors ) = $GLOBALS['ser_state'] ?? array( array(), array() );

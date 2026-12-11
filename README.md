@@ -38,9 +38,9 @@ Limits: no CAPTCHA, so a distributed attack could use up the hourly email quota;
 [event_registration brand="My Studio" title="Product photos" accent="that sell." start="2027-01-23 10:00" end="2027-01-23 13:00" location="Medellín" capacity="20"]
 ```
 
-Optional attributes: `intro`, `contact`, `hero`, `photo`, `map`, `whatsapp="yes"` (placeholder button), `notice` (banner and email footer, e.g. to label a demo), `seo_title`, `description`, and the lists `highlights`, `agenda`, `faq`, `gallery` written as `a|b;c|d`.
+Optional attributes: `intro`, `contact`, `hero`, `photo`, `map`, `canvas="yes"` (page without the theme header and footer), `whatsapp="yes"` (placeholder button), `notice` (banner and email footer, e.g. to label a demo), `seo_title`, `description`, and the lists `highlights`, `agenda`, `faq`, `gallery` written as `a|b;c|d`.
 
-The demo uses a page template without the theme header and footer. The map is a Google Maps embed, so visitors connect to Google: mention it in the site privacy policy.
+The map is a Google Maps embed, so visitors connect to Google: mention it in the site privacy policy.
 
 ## Credits
 
